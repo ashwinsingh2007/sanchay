@@ -4,7 +4,9 @@
 
 <h1 align="center">Sanchay</h1>
 
-<p align="center"><b>Your private AI money manager.</b> An open-source personal finance manager and expense tracker for your Mac. Import your bank statements, see where your money goes, and get a plan to save more, built from your own numbers. Your data stays on your Mac.</p>
+<p align="center"><b>AI expense tracker and private personal finance app for Mac, built for India.</b></p>
+
+<p align="center">Your private AI money manager. An open-source personal finance manager and expense tracker for your Mac. Import your bank statements, see where your money goes, and get a plan to save more, built from your own numbers. Your data stays on your Mac.</p>
 
 <p align="center">
   <a href="https://github.com/ashwinsingh2007/sanchay/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ashwinsingh2007/sanchay/actions/workflows/ci.yml/badge.svg"></a>
