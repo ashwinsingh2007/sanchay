@@ -171,7 +171,7 @@ export function StatementsPage(): React.JSX.Element {
           <EmptyState
             icon={<FileText className="size-5" />}
             title="No statements yet"
-            description="Upload a PDF or CSV from your bank or card. It's read on this Mac."
+            description="Upload a PDF, CSV or Excel file from your bank or card. It's read on this Mac."
           />
         </Card>
       ) : (

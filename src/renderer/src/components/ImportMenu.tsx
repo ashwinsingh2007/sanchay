@@ -63,7 +63,7 @@ export function ImportMenu({
                 kind: 'statement',
                 icon: <FileSpreadsheet className="size-4" />,
                 title: 'Import statement',
-                detail: 'Bank or credit card · PDF or CSV'
+                detail: 'Bank or credit card · PDF, CSV or Excel'
               },
               {
                 kind: 'payslip',

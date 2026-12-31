@@ -13,6 +13,7 @@ import { isIndia } from '../shared/region'
 import type { importCommitSchema } from '../shared/ipc'
 import type { Account, ImportSummary, QuickImportResult, Transaction } from '../shared/types'
 import { parseCsvText } from './csv'
+import { isExcelFile } from './excel'
 import type { Db } from './db/client'
 import * as s from './db/schema'
 import { refreshCommitments } from './analysis'
@@ -250,8 +251,7 @@ export function loadSampleData(db: Db): ImportSummary[] {
 
 /**
  * One-step import: work out the columns, sign and account automatically, skip duplicates, and
- * import. Falls back to the on-device AI, then to manual review, only when the file can't be read
- * confidently.
+ * import. Uncertain workbooks go straight to review. Other formats can use local mapping first.
  */
 export async function quickImport(
   db: Db,
@@ -262,8 +262,11 @@ export async function quickImport(
   let mapping = auto.mapping
   let mappedBy: 'auto' | 'ai' = 'auto'
   if (!auto.confident) {
-    const ai = await aiMapColumns(db, input.rows, decimals)
-    if (!ai) {
+    // Keep workbook rows offline even when the columns need manual review.
+    const fallback = isExcelFile(input.filename)
+      ? null
+      : await aiMapColumns(db, input.rows, decimals)
+    if (!fallback) {
       return {
         status: 'needs_review',
         mapping,
@@ -272,7 +275,7 @@ export async function quickImport(
         accountName: auto.accountName
       }
     }
-    mapping = ai
+    mapping = fallback
     mappedBy = 'ai'
   }
 

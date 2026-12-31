@@ -39,7 +39,7 @@ function titleCase(s: string): string {
 /** A friendly account name from the file name, e.g. "hdfc_statement_sep-2026.csv" → "HDFC Statement". */
 export function accountNameFromFile(filename: string, type: AccountType): string {
   const base = filename
-    .replace(/\.(csv|txt|pdf)$/i, '')
+    .replace(/\.(csv|txt|pdf|xlsx?)$/i, '')
     .replace(/[_\-.]+/g, ' ')
     .replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\d*\b/gi, ' ')
     .replace(/\b\d{1,4}\b/g, ' ')

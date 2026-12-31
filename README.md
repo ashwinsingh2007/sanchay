@@ -43,7 +43,9 @@ If you have used Walnut, Money Manager, YNAB or Mint, Sanchay covers the same sp
 
 ## What it does
 
-Sanchay reads bank and credit-card statements (PDF or CSV, including password-protected PDFs), payslips, and consolidated account statements from CAMS, KFintech, NSDL and CDSL. It works out the columns, date format and signs on its own, and merges duplicates when statements overlap.
+Sanchay reads bank and credit-card statements (PDF, CSV or Excel, including password-protected PDFs), payslips, and consolidated account statements from CAMS, KFintech, NSDL and CDSL. It works out the columns, date format and signs on its own, and merges duplicates when statements overlap.
+
+For Excel (.xls or .xlsx), put the transactions on the first sheet. Sanchay reads that sheet offline and asks you to review uncertain column mappings.
 
 From those it closes your month: income, spending, saving rate, what changed since last month and why, recurring commitments, money leaks, and an estimate of what you can safely spend before your next payday. One-off payments are kept apart from real trends.
 
@@ -164,7 +166,7 @@ PDFs are read on your Mac with pdf.js. `src/shared/domain/pdfTable.ts` rebuilds 
 
 Password-protected PDFs ask for the password, use it once and never save it. Scanned PDFs, which contain only images, are detected and explained.
 
-Before importing, every file (PDF or CSV) is checked to see whether it is a statement at all (`classify.ts`), by looking for dated amounts and the words statements use. Borderline files go to a local model only, never a cloud one.
+Before importing, every file is checked to see whether it is a statement at all (`classify.ts`), by looking for dated amounts and the words statements use. Borderline PDFs and CSVs can go to a local model only, never a cloud one.
 
 ## How the numbers are calculated
 

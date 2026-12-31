@@ -4,8 +4,9 @@ import { detectHeaderRow } from '../shared/domain/csvNormalise'
 import type { ParsedCsv } from '../shared/types'
 
 export const MAX_CSV_BYTES = 20 * 1024 * 1024
-const MAX_ROWS = 200_000
-const MAX_COLUMNS = 200
+export const MAX_ROWS = 200_000
+export const MAX_COLUMNS = 200
+export const MAX_CELL_LENGTH = 2000
 
 /** Picks the delimiter that splits the first lines most consistently. */
 function detectDelimiter(text: string): string {
@@ -51,7 +52,9 @@ export function parseCsvText(filename: string, text: string): ParsedCsv {
   if (rows.length === 0) throw new Error('This file is empty.')
   if (rows.length > MAX_ROWS)
     throw new Error(`This file has more than ${MAX_ROWS.toLocaleString()} rows.`)
-  rows = rows.map((r) => r.slice(0, MAX_COLUMNS).map((c) => String(c ?? '').slice(0, 2000)))
+  rows = rows.map((r) =>
+    r.slice(0, MAX_COLUMNS).map((c) => String(c ?? '').slice(0, MAX_CELL_LENGTH))
+  )
 
   return {
     filename,

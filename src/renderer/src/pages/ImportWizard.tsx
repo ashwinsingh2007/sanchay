@@ -33,7 +33,7 @@ import { api, cn } from '../lib/utils'
 const MAX_DROP_BYTES = 25 * 1024 * 1024
 
 /**
- * Drop or pick a bank/card statement (PDF or CSV). The file is read on this Mac; we first check
+ * Drop or pick a bank/card statement (PDF, CSV or Excel). The file is read on this Mac; we first check
  * it's really a statement, ask for the PDF password if needed, then hand the rows on.
  */
 export function CsvDropzone({
@@ -101,10 +101,10 @@ export function CsvDropzone({
   }
 
   async function handleFile(file: File): Promise<void> {
-    if (!/\.(csv|txt|pdf)$/i.test(file.name)) {
+    if (!/\.(csv|txt|pdf|xlsx?)$/i.test(file.name)) {
       setProblem({
         title: 'Unsupported file',
-        reason: 'Drop a PDF or CSV statement from your bank or card.'
+        reason: 'Drop a PDF, CSV or Excel statement from your bank or card.'
       })
       return
     }
@@ -201,7 +201,7 @@ export function CsvDropzone({
       <p className="mt-1 text-[13px] text-ink-2">
         {payslip
           ? 'The payslip PDF from your payroll portal. Password-protected PDFs work too.'
-          : 'PDF or CSV, straight from your bank’s app or website. Password-protected PDFs work too.'}
+          : 'PDF, CSV or Excel (first sheet), straight from your bank’s app or website. Password-protected PDFs work too.'}
       </p>
       <Button
         variant="primary"

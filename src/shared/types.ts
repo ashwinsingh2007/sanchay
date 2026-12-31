@@ -268,7 +268,7 @@ export interface ParsedCsv {
   fileHash: string
   rows: string[][]
   suggestedHeaderRow: number
-  format?: 'csv' | 'pdf'
+  format?: 'csv' | 'pdf' | 'excel'
 }
 
 export type StatementReadResult =
