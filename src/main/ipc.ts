@@ -98,7 +98,9 @@ export function registerIpc(db: Db, info: { dataDirectory: string; databaseFile:
     const options = {
       title: 'Choose a bank or card statement',
       properties: ['openFile' as const],
-      filters: [{ name: 'Statements (PDF, CSV)', extensions: ['pdf', 'csv', 'txt'] }]
+      filters: [
+        { name: 'Statements (PDF, CSV, Excel)', extensions: ['pdf', 'csv', 'txt', 'xls', 'xlsx'] }
+      ]
     }
     const result = win
       ? await dialog.showOpenDialog(win, options)

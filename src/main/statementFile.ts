@@ -9,9 +9,10 @@ import { detectCas, parseCas } from '../shared/domain/cas'
 import { saveCas } from './portfolio'
 import { aiReadPayslip } from './ai/readPayslip'
 import { savePayslip } from './repository'
-import type { StatementReadResult } from '../shared/types'
+import type { ParsedCsv, StatementReadResult } from '../shared/types'
 import { aiConfirmStatement } from './ai/classifyStatement'
 import { MAX_CSV_BYTES, parseCsvText } from './csv'
+import { isExcelFile, readExcelRows } from './excel'
 import type { Db } from './db/client'
 import { extractPdfText, PdfPasswordError } from './pdf'
 
@@ -28,7 +29,7 @@ function isPdf(filename: string, data: Uint8Array): boolean {
 }
 
 /**
- * Turns any supported file (CSV/TXT/PDF) into statement rows, after checking it really is a bank
+ * Turns CSV, text, Excel or PDF files into statement rows, after checking it really is a bank
  * or credit-card statement. Everything happens locally; passwords are used once and never stored.
  */
 export async function readStatement(
@@ -49,7 +50,7 @@ export async function readStatement(
 
   let rows: string[][]
   let fileHash: string
-  let format: 'csv' | 'pdf'
+  let format: ParsedCsv['format']
   if (isPdf(filename, data)) {
     format = 'pdf'
     try {
@@ -104,6 +105,17 @@ export async function readStatement(
       }
     }
     fileHash = createHash('sha256').update(data).digest('hex')
+  } else if (isExcelFile(filename)) {
+    format = 'excel'
+    try {
+      rows = await readExcelRows(data)
+    } catch (err) {
+      return {
+        status: 'unreadable',
+        reason: err instanceof Error ? err.message : 'This workbook couldn’t be read.'
+      }
+    }
+    fileHash = createHash('sha256').update(data).digest('hex')
   } else {
     format = 'csv'
     if (data.byteLength > MAX_CSV_BYTES)
@@ -121,11 +133,11 @@ export async function readStatement(
   }
   if (input.token) pending.delete(input.token)
 
-  // Is it actually a statement? Clear cases are decided by rules; unclear ones by the local AI.
+  // Workbooks stay offline even when the statement check is inconclusive.
   const check = checkStatement(rows)
   let isStatement = check.isStatement
   let reason = check.reason
-  if (check.confidence === 'low') {
+  if (check.confidence === 'low' && format !== 'excel') {
     const ai = await aiConfirmStatement(db, rows)
     if (ai) {
       isStatement = ai.isStatement

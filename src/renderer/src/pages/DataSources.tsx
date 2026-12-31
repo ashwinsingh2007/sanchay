@@ -170,7 +170,7 @@ function StatementsCard(): React.JSX.Element {
         description={
           n > 0
             ? `${accounts} account${accounts === 1 ? '' : 's'}${latest ? ` · latest up to ${formatDate(latest)}` : ''}. Read on this Mac — never uploaded anywhere.`
-            : 'PDF or CSV from any bank or card. Read on this Mac — never uploaded anywhere.'
+            : 'PDF, CSV or Excel from any bank or card. Read on this Mac — never uploaded anywhere.'
         }
       />
       <div className="flex gap-2 p-5 pt-3">
